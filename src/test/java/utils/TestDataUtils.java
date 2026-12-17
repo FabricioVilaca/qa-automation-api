@@ -2,18 +2,36 @@ package utils;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import model.Post;
-import org.junit.jupiter.params.provider.Arguments;
 
-import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Arrays;
 import java.util.stream.Stream;
 
 public class TestDataUtils {
 
-    public static Stream<Arguments> loadPostsFromJson(String path) throws IOException {
+    private TestDataUtils() {
+        // Utility class
+    }
+
+    public static Stream<Post> loadPostsFromJson(String resourcePath)
+            throws IOException {
+
         ObjectMapper mapper = new ObjectMapper();
-        Post[] posts = mapper.readValue(new File(path), Post[].class);
-        return Arrays.stream(posts).map(Arguments::of);
+
+        try (InputStream inputStream =
+                     TestDataUtils.class.getClassLoader()
+                             .getResourceAsStream(resourcePath)) {
+
+            if (inputStream == null) {
+                throw new IOException(
+                        "Test data file not found: " + resourcePath
+                );
+            }
+
+            Post[] posts = mapper.readValue(inputStream, Post[].class);
+
+            return Arrays.stream(posts);
+        }
     }
 }

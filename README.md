@@ -1,10 +1,12 @@
 # QA Automation – API Testing Project
 
 ## Overview
+
 This project is a QA automation training project focused on API testing.
 It demonstrates how to design, implement and execute automated tests using Java and common QA tools.
 
 The goal is to showcase:
+
 - API test automation best practices
 - Clean test structure
 - Data-driven testing
@@ -13,10 +15,12 @@ The goal is to showcase:
 ---
 
 ## Tested API
+
 Public REST API used for testing:
 https://jsonplaceholder.typicode.com
 
 Example endpoints:
+
 - GET /posts
 - GET /posts/{id}
 - POST /posts
@@ -24,6 +28,7 @@ Example endpoints:
 ---
 
 ## Tech Stack
+
 - Java
 - Maven
 - JUnit 5
@@ -34,6 +39,7 @@ Example endpoints:
 ---
 
 ## Project Structure
+
 ```text
 .
 ├── Jenkinsfile
@@ -47,7 +53,7 @@ Example endpoints:
     │           └── Post.java
     └── test
         ├── java
-        │   ├── api
+        │   ├── tests
         │   │   └── PostApiDockerTest.java
         │   ├── config
         │   │   └── ApiConfig.java
@@ -58,11 +64,12 @@ Example endpoints:
             └── posts.json
 ```
 
-
 ---
 
 ## Test Coverage
+
 The project includes:
+
 - API availability tests (status codes)
 - Response body validation
 - Path parameter validation
@@ -72,15 +79,19 @@ The project includes:
 ---
 
 ## CI Execution
+
 Tests can be executed automatically using Jenkins.
 
 The Jenkins pipeline performs:
+
 - Source code checkout
 - Maven build and test execution
 - Automated test result reporting
 
 ## How to Run Tests
+
 Run all tests locally using Maven:
+
 ```bash
 mvn clean test
 ```

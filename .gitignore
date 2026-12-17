@@ -42,3 +42,16 @@ build/
 ### Mac OS ###
 .DS_Store
 Thumbs.db
+
+# Local configuration
+config.properties
+.env
+.env.*
+
+# Credentials and secrets
+*.pem
+*.key
+
+# OS
+.DS_Store
+Thumbs.db

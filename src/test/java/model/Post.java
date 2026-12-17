@@ -7,7 +7,6 @@ public class Post {
     private int userId;
 
     public Post() {
-        
     }
 
     public Post(String title, String body, int userId) {
