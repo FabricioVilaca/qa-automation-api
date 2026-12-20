@@ -35,7 +35,7 @@ public class CreateAndRetrievePostTest extends BaseTest {
         }
 
         createResponse.then()
-                .statusCode(202);
+                .statusCode(201);
 
         assertNotNull(createdId, "Created post ID should not be null");
         assertTrue(createdId > 0, "Created post ID should be positive");
