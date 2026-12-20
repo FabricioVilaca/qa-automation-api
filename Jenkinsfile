@@ -28,6 +28,11 @@ pipeline {
                 echo 'Running API tests'
                 powershell 'mvn clean test'
             }
+             post {
+                 always {
+                     junit 'target/surefire-reports/*.xml'
+                 }
+             }
         }
     }
 
